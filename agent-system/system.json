@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "name": "cobol-dotnet-migration-team",
+  "entrypoint": "README.md",
+  "execution": "host-coordinated",
+  "script_runtime": "Python 3.10+; standard library only",
+  "default_parallelism": 1,
+  "roles": [
+    {"id": "orchestrator", "definition": "agents/orchestrator.md", "allowed_tools": ["fs.read", "fs.search", "fs.write", "agent.delegate", "system.validate", "context.brief", "catalog.query", "catalog.check", "evidence.snapshot"]},
+    {"id": "cobol-developer", "definition": "agents/cobol-developer.md", "allowed_tools": ["fs.read", "fs.search", "fs.write", "process.run", "cobol.build", "cobol.run", "catalog.query", "evidence.snapshot"]},
+    {"id": "cobol-analyst", "definition": "agents/cobol-analyst.md", "allowed_tools": ["fs.read", "fs.search", "fs.write", "cobol.run", "catalog.query", "evidence.snapshot"]},
+    {"id": "spec-engineer", "definition": "agents/spec-engineer.md", "allowed_tools": ["fs.read", "fs.search", "fs.write", "catalog.query"]},
+    {"id": "dotnet-developer", "definition": "agents/dotnet-developer.md", "allowed_tools": ["fs.read", "fs.search", "fs.write", "process.run", "dotnet.build", "dotnet.test", "catalog.query", "evidence.snapshot"]},
+    {"id": "test-engineer", "definition": "agents/test-engineer.md", "allowed_tools": ["fs.read", "fs.search", "fs.write", "process.run", "cobol.build", "cobol.run", "dotnet.build", "dotnet.test", "catalog.query", "evidence.snapshot", "evidence.compare"]},
+    {"id": "equivalence-reviewer", "definition": "agents/equivalence-reviewer.md", "allowed_tools": ["fs.read", "fs.search", "fs.write", "process.run", "catalog.query", "catalog.check", "evidence.compare"]},
+    {"id": "librarian", "definition": "agents/librarian.md", "allowed_tools": ["fs.read", "fs.search", "fs.write", "catalog.query", "catalog.check", "evidence.snapshot"]}
+  ],
+  "applications": [
+    {"id": "APP-001", "name": "Calculadora de descuentos", "path": "01-calculadora-descuentos"},
+    {"id": "APP-002", "name": "Procesamiento batch de cobranzas", "path": "02-batch-cobranzas"},
+    {"id": "APP-003", "name": "Gestión de clientes y cuentas", "path": "03-clientes-cuentas"},
+    {"id": "APP-004", "name": "Liquidación de intereses", "path": "04-liquidacion-intereses"},
+    {"id": "APP-005", "name": "Conciliación y cierre diario", "path": "05-conciliacion-cierre-diario"}
+  ],
+  "required_files": ["README.md", "workflow.md", "contracts/operating-contract.md", "contracts/handoffs.md", "tools.json", "catalog/README.md", "catalog/features.json", "templates/task.json", "templates/result.json", "adapters/README.md", "adapters/adapter.example.json", "scripts/system.py", "tests/test_system.py"]
+}

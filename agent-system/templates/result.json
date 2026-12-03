@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "task_id": "T-001",
+  "role": "librarian",
+  "status": "BLOCKED",
+  "artifacts": [],
+  "evidence": [],
+  "findings": [],
+  "not_run": [
+    "Plantilla sin ejecución: no se asignaron entradas, alcance ni salidas reales.",
+    "No se realizó el relevamiento ni se ejecutó catalog check; no existe evidencia de cierre."
+  ],
+  "next_action": "El orquestador debe completar la tarea con alcance, entradas y salidas reales antes de asignarla."
+}

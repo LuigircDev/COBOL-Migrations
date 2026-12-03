@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "policy": "Contratos de capacidades, no permisos ejecutables. El anfitrión aplica el alcance y sus permisos reales. Una capacidad ausente se declara NOT_RUN; no se simula.",
+  "tools": [
+    {"id": "fs.read", "implementation": "host", "input": "path dentro del alcance asignado", "output": "contenido y ruta; versión cuando se use como evidencia", "writes": false},
+    {"id": "fs.search", "implementation": "host", "input": "scope y consulta literal o patrón", "output": "coincidencias con archivo y localizador", "writes": false},
+    {"id": "fs.write", "implementation": "host", "input": "path, contenido y alcance de autoría", "output": "rutas modificadas y resumen del cambio", "writes": true},
+    {"id": "process.run", "implementation": "host", "input": "argv como lista, cwd, timeout y variables explícitas; evitar shell por defecto", "output": "argv, cwd, exit_code, stdout, stderr y versión evaluada", "writes": "depends_on_command"},
+    {"id": "agent.delegate", "implementation": "optional-host", "input": "task según contracts/handoffs.md y contexto del rol", "output": "result según contracts/handoffs.md e identidad de instancia", "writes": "depends_on_task"},
+    {"id": "cobol.build", "implementation": "application", "input": "argv y entorno del compilador Visual COBOL confirmados para la aplicación", "output": "build con exit_code, versión, opciones y artefactos", "writes": true},
+    {"id": "cobol.run", "implementation": "application", "input": "ejecutable, argumentos, entradas y datos de prueba aislados", "output": "exit_code, salidas y efectos persistentes capturados", "writes": "isolated_test_data"},
+    {"id": "dotnet.build", "implementation": "application", "input": "proyecto o solución existente y SDK confirmado", "output": "compilación, exit_code, SDK y artefactos", "writes": true},
+    {"id": "dotnet.test", "implementation": "application", "input": "proyecto de pruebas existente y alcance", "output": "casos ejecutados, exit_code y reportes", "writes": true},
+    {"id": "system.validate", "implementation": "script", "argv": ["python", "agent-system/scripts/system.py", "validate"], "output": "integridad del sistema y catálogo; no equivalencia funcional", "writes": false},
+    {"id": "context.brief", "implementation": "script", "argv": ["python", "agent-system/scripts/system.py", "brief", "--role", "ROLE", "--application", "APP-ID", "--objective", "OBJECTIVE"], "output": "encargo Markdown portable para cargar en cualquier anfitrión", "writes": "only_with_output"},
+    {"id": "catalog.query", "implementation": "script", "argv": ["python", "agent-system/scripts/system.py", "catalog", "query"], "output": "fichas coincidentes y consumidores transitivos; no certifica vigencia", "writes": false},
+    {"id": "catalog.check", "implementation": "script", "argv": ["python", "agent-system/scripts/system.py", "catalog", "check"], "output": "rutas, localizadores, hashes y dependencias inválidas", "writes": false},
+    {"id": "evidence.snapshot", "implementation": "script", "argv": ["python", "agent-system/scripts/system.py", "snapshot", "--application", "APP-ID", "--output", "REPORT"], "output": "inventario con SHA-256 de archivos de la aplicación y exclusiones declaradas", "writes": true},
+    {"id": "evidence.compare", "implementation": "script", "argv": ["python", "agent-system/scripts/system.py", "compare", "--expected", "REFERENCE", "--actual", "ACTUAL"], "output": "comparación exacta de dos archivos; códigos de proceso y otros efectos requieren casos propios", "writes": "only_with_output"}
+  ]
+}

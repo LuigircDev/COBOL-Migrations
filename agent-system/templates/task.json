@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "task_id": "T-001",
+  "application_id": "APP-001",
+  "feature_ids": [],
+  "role": "librarian",
+  "objective": "Relevar las funcionalidades de APP-001 y sus correspondencias COBOL, especificación y .NET a partir de las entradas que se asignen.",
+  "inputs": [],
+  "outputs": [],
+  "depends_on": [],
+  "done_when": [
+    "El alcance y las entradas reales fueron asignados antes de ejecutar la tarea.",
+    "Cada correspondencia registrada tiene evidencia localizable y versión identificada o ausencia declarada.",
+    "Se registraron cobertura parcial, ambigüedades y elementos sin correspondencia.",
+    "Se ejecutó catalog check sobre el catálogo actualizado y se registró el resultado."
+  ]
+}

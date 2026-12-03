@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "status": "example",
+  "host": null,
+  "description": "Ejemplo declarativo sin asociaciones activas ni ejecución. El host debe configurar capacidades y permisos reales.",
+  "bindings": {
+    "fs.read": { "enabled": false, "implementation": null },
+    "fs.search": { "enabled": false, "implementation": null },
+    "fs.write": { "enabled": false, "implementation": null },
+    "process.run": { "enabled": false, "implementation": null },
+    "agent.delegate": { "enabled": false, "implementation": null },
+    "cobol.build": { "enabled": false, "implementation": null },
+    "cobol.run": { "enabled": false, "implementation": null },
+    "dotnet.build": { "enabled": false, "implementation": null },
+    "dotnet.test": { "enabled": false, "implementation": null },
+    "system.validate": { "enabled": false, "implementation": null },
+    "context.brief": { "enabled": false, "implementation": null },
+    "catalog.query": { "enabled": false, "implementation": null },
+    "catalog.check": { "enabled": false, "implementation": null },
+    "evidence.snapshot": { "enabled": false, "implementation": null },
+    "evidence.compare": { "enabled": false, "implementation": null }
+  }
+}
